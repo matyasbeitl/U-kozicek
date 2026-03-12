@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>U Kozíček — Farma plná lásky ke zvířatům</title>
+  <meta name="description" content="U Kozíček — útulné místo s kozami, čerstvými produkty a přirozenou krásou venkova. Navštivte nás a poznejte naše zvířata." />
+  <meta property="og:title" content="U Kozíček" />
+  <meta property="og:description" content="Farma plná lásky ke zvířatům. Kozy, čerstvé produkty, venkovský klid." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Variables ───────────────────────────────────────────────── */
+    :root {
+      --bg:       #fef7f0;
+      --surface:  #fffbf5;
+      --primary:  #d97706;
+      --secondary:#ea580c;
+      --accent:   #0284c7;
+      --text:     #292524;
+      --text-muted: #78716c;
+      --border:   #e7e0d8;
+      --radius:   6px;
+    }
+
+    /* ── Reset ───────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Nav ─────────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 150ms ease;
+    }
+
+    nav.scrolled { box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+
+    .nav-brand {
+      font-family: 'Lora', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-brand .goat-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-muted);
+      transition: color 150ms ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 6px 16px;
+      border-radius: var(--radius);
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* ── Hero ────────────────────────────────────────────────────── */
+    .hero {
+      margin-top: 56px;
+      position: relative;
+      height: calc(100vh - 56px);
+      min-height: 520px;
+      overflow: hidden;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 60%;
+      will-change: transform;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(41,37,36,0.08) 0%, rgba(41,37,36,0.52) 100%);
+    }
+
+    .hero-text {
+      position: absolute;
+      bottom: 64px;
+      left: 64px;
+      max-width: 540px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 600ms 200ms ease forwards;
+    }
+
+    .hero-text p {
+      font-size: 17px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.88);
+      max-width: 380px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 600ms 400ms ease forwards;
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      animation: fadeUp 600ms 700ms ease forwards;
+    }
+
+    .scroll-arrow {
+      width: 1px;
+      height: 32px;
+      background: rgba(255,255,255,0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-arrow::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255,255,255,0.9);
+      animation: scrollLine 1.6s 1s ease-in-out infinite;
+    }
+
+    /* ── Sections common ─────────────────────────────────────────── */
+    section {
+      padding: 80px 0;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: 'Lora', serif;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ── About ───────────────────────────────────────────────────── */
+    .about {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-image-wrap img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .about-tag {
+      position: absolute;
+      bottom: -18px;
+      left: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .about-tag strong {
+      display: block;
+      font-size: 22px;
+      font-family: 'Lora', serif;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    /* ── Animals strip ───────────────────────────────────────────── */
+    .animals {
+      overflow: hidden;
+    }
+
+    .animals-header {
+      margin-bottom: 48px;
+    }
+
+    .animal-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .animal-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+      transition: box-shadow 150ms ease;
+    }
+
+    .animal-card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .animal-card-img {
+      width: 100%;
+      height: 220px;
+      background: var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .animal-card-img .emoji-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+    }
+
+    .animal-card-body {
+      padding: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .animal-card-body h3 {
+      font-family: 'Lora', serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .animal-card-body p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ── Products ────────────────────────────────────────────────── */
+    .products {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .products-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .product-list {
+      list-style: none;
+      margin-top: 32px;
+    }
+
+    .product-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-list li:last-child { border-bottom: none; }
+
+    .product-icon {
+      font-size: 22px;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .product-info h4 {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .product-info p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .products-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .product-img-card {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .product-img-card .img-placeholder {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      background: #faf0e4;
+    }
+
+    .product-img-card .img-label {
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      border-top: 1px solid var(--border);
+    }
+
+    .product-img-card.tall .img-placeholder { height: 376px; }
+
+    /* ── Visit / Contact ─────────────────────────────────────────── */
+    .visit {
+      padding-bottom: 96px;
+    }
+
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 48px;
+    }
+
+    .visit-info h3 {
+      font-family: 'Lora', serif;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .info-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .info-row:last-child { border-bottom: none; }
+
+    .info-row .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .info-row .label { color: var(--text-muted); min-width: 80px; }
+    .info-row .value { color: var(--text); }
+
+    .contact-form h3 {
+      font-family: 'Lora', serif;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      outline: none;
+      transition: border-color 150ms ease;
+      resize: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .form-group textarea { height: 100px; }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 10px 24px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: #fff;
+      background: var(--primary);
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 150ms ease;
+    }
+
+    .btn-primary:hover { background: #b45309; }
+
+    /* ── Footer ──────────────────────────────────────────────────── */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.6);
+      padding: 32px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer .brand {
+      font-family: 'Lora', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* ── Scroll reveal ───────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 500ms ease, transform 500ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Animations ──────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollLine {
+      0%   { top: -100%; }
+      100% { top: 100%; }
+    }
+
+    /* ── Parallax ────────────────────────────────────────────────── */
+    .hero img { transform-origin: center center; }
+
+    /* ── Responsive ──────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+
+      .hero-text { left: 24px; bottom: 48px; max-width: 90%; }
+
+      .about-grid,
+      .products-layout,
+      .visit-grid { grid-template-columns: 1fr; gap: 40px; }
+
+      .animal-cards { grid-template-columns: 1fr; }
+
+      .products-visual { grid-template-columns: 1fr 1fr; }
+
+      .about-tag { position: static; margin-top: 28px; display: inline-block; }
+
+      section { padding: 56px 0; }
+
+      .container { padding: 0 20px; }
+
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ────────────────────────────────────────────────────── -->
+  <nav id="main-nav">
+    <div class="nav-brand">
+      <span class="goat-icon">🐐</span>
+      U Kozíček
+    </div>
+    <ul class="nav-links">
+      <li><a href="#o-nas">O nás</a></li>
+      <li><a href="#zvirata">Zvířata</a></li>
+      <li><a href="#produkty">Produkty</a></li>
+      <li><a href="#navsteva" class="nav-cta">Navštivte nás</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Hero ───────────────────────────────────────────────────── -->
+  <section class="hero">
+    <img id="hero-img" src="hero.png" alt="Kozy na louce U Kozíček" loading="eager" />
+    <div class="hero-overlay"></div>
+    <div class="hero-text">
+      <h1>Místo, kde kozy dělají radost</h1>
+      <p>Přijďte se podívat, pohladit naše zvířata a odnést si kus venkova domů.</p>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scrollujte dolů</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ── About ──────────────────────────────────────────────────── -->
+  <section class="about" id="o-nas">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p class="section-label">O nás</p>
+          <h2>Farma s duší</h2>
+          <p>U Kozíček je více než farma. Je to místo, kde se potkávají zvířata, příroda a lidé, kteří ji milují. Naše kozy se volně pasou na čistých loukách, dostávají přirozenou péči a žijí tak, jak mají.</p>
+          <p>Věříme, že šťastná zvířata dávají to nejlepší — a to platí pro mléko, sýr i tu energii, kterou cítíte, když k nám přijdete.</p>
+          <p>Vítáme rodiny s dětmi, milovníky zvířat i každého, kdo chce načerpat klid venkovského rytmu.</p>
+        </div>
+        <div class="about-image-wrap reveal">
+          <div style="width:100%;height:380px;background:#f0e8dc;border-radius:6px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:80px;">🐐</div>
+          <div class="about-tag">
+            <strong>12+</strong>
+            let na farmě
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Animals ────────────────────────────────────────────────── -->
+  <section class="animals" id="zvirata">
+    <div class="container">
+      <div class="animals-header reveal">
+        <p class="section-label">Naše zvířata</p>
+        <h2>Poznejte naše stádo</h2>
+        <p class="lead">Každé zvíře má jméno, charakter a svůj příběh. Přijďte se seznámit.</p>
+      </div>
+
+      <div class="animal-cards">
+        <div class="animal-card reveal">
+          <div class="animal-card-img">
+            <div class="emoji-placeholder">🐐</div>
+          </div>
+          <div class="animal-card-body">
+            <h3>Kozy</h3>
+            <p>Naše hlavní hvězdy. Bílé, hnědé, strakaté — každá jiná, každá milá. Produkují vynikající čerstvé mléko, ze kterého vznikají naše sýry.</p>
+          </div>
+        </div>
+
+        <div class="animal-card reveal">
+          <div class="animal-card-img">
+            <div class="emoji-placeholder">🐔</div>
+          </div>
+          <div class="animal-card-body">
+            <h3>Slepičky</h3>
+            <p>Volně pobíhají po dvoře, hrabou v trávě a snášejí vajíčka plná chuti. Přirozeně, bez spěchu, tak, jak to má být.</p>
+          </div>
+        </div>
+
+        <div class="animal-card reveal">
+          <div class="animal-card-img">
+            <div class="emoji-placeholder">🐇</div>
+          </div>
+          <div class="animal-card-body">
+            <h3>Králíci & přátelé</h3>
+            <p>Pro nejmenší návštěvníky tu máme měkkoučké králíčky a další obyvatele farmy, které si děti mohou pohladit.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Products ───────────────────────────────────────────────── -->
+  <section class="products" id="produkty">
+    <div class="container">
+      <div class="products-layout">
+        <div class="reveal">
+          <p class="section-label">Produkty</p>
+          <h2>Přímо z farmy na váš stůl</h2>
+          <p class="lead">Co kozy dají, to my zpracujeme — s láskou a bez zbytečné chemie.</p>
+
+          <ul class="product-list">
+            <li>
+              <span class="product-icon">🧀</span>
+              <div class="product-info">
+                <h4>Kozí sýry</h4>
+                <p>Čerstvé i zrající, jemné i výrazné. Každý týden nová várka.</p>
+              </div>
+            </li>
+            <li>
+              <span class="product-icon">🥛</span>
+              <div class="product-info">
+                <h4>Čerstvé mléko</h4>
+                <p>Přímo od kozy, neošetřené. Dostupné dle dohody.</p>
+              </div>
+            </li>
+            <li>
+              <span class="product-icon">🥚</span>
+              <div class="product-info">
+                <h4>Vejce</h4>
+                <p>Od našich slepic, volně chovaných na čerstvém vzduchu.</p>
+              </div>
+            </li>
+            <li>
+              <span class="product-icon">🌿</span>
+              <div class="product-info">
+                <h4>Sezónní zelenina</h4>
+                <p>Co zahrada dá — rajčata, bylinky, cukety a další poklady.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="products-visual reveal">
+          <div class="product-img-card">
+            <div class="img-placeholder">🧀</div>
+            <div class="img-label">Kozí sýr</div>
+          </div>
+          <div class="product-img-card tall">
+            <div class="img-placeholder" style="height:100%;">🥛</div>
+          </div>
+          <div class="product-img-card">
+            <div class="img-placeholder">🥚</div>
+            <div class="img-label">Čerstvá vejce</div>
+          </div>
+          <div class="product-img-card">
+            <div class="img-placeholder">🌿</div>
+            <div class="img-label">Bylinky</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Visit ──────────────────────────────────────────────────── -->
+  <section class="visit" id="navsteva">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Navštivte nás</p>
+        <h2>Jsme tu pro vás</h2>
+        <p class="lead">Přijďte osobně, zavolejte nebo napište. Rádi vás přivítáme.</p>
+      </div>
+
+      <div class="visit-grid">
+        <div class="visit-info reveal">
+          <h3>Kde a kdy nás najdete</h3>
+
+          <div class="info-row">
+            <span class="icon">📍</span>
+            <span class="label">Adresa</span>
+            <span class="value">U Kozíček 1, 123 45 Venkov</span>
+          </div>
+          <div class="info-row">
+            <span class="icon">🕐</span>
+            <span class="label">Otevírací&nbsp;<br>doba</span>
+            <span class="value">Po–Pá 8:00–18:00<br>So–Ne 9:00–16:00</span>
+          </div>
+          <div class="info-row">
+            <span class="icon">📞</span>
+            <span class="label">Telefon</span>
+            <span class="value"><a href="tel:+420000000000" style="color:var(--primary)">+420 000 000 000</a></span>
+          </div>
+          <div class="info-row">
+            <span class="icon">✉️</span>
+            <span class="label">E-mail</span>
+            <span class="value"><a href="mailto:info@ukozicek.cz" style="color:var(--primary)">info@ukozicek.cz</a></span>
+          </div>
+          <div class="info-row">
+            <span class="icon">🐐</span>
+            <span class="label">Tip</span>
+            <span class="value">Přijďte ráno — kozy jsou tehdy nejvíce společenské.</span>
+          </div>
+        </div>
+
+        <div class="contact-form reveal">
+          <h3>Pošlete zprávu</h3>
+          <form>
+            <div class="form-group">
+              <label for="name">Jméno</label>
+              <input type="text" id="name" name="name" placeholder="Vaše jméno" />
+            </div>
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="vas@email.cz" />
+            </div>
+            <div class="form-group">
+              <label for="message">Zpráva</label>
+              <textarea id="message" name="message" placeholder="Napište nám cokoliv — dostupnost produktů, rezervace, nebo jen pozdrav…"></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Odeslat zprávu</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────────── -->
+  <footer>
+    <span class="brand">🐐 U Kozíček</span>
+    <span>© 2025 U Kozíček · Všechna práva vyhrazena</span>
+  </footer>
+
+  <script>
+    // ── Nav shadow on scroll
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 8);
+    }, { passive: true });
+
+    // ── Subtle parallax on hero image
+    const heroImg = document.getElementById('hero-img');
+    window.addEventListener('scroll', () => {
+      const offset = window.scrollY;
+      heroImg.style.transform = `translateY(${offset * 0.25}px)`;
+    }, { passive: true });
+
+    // ── Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
